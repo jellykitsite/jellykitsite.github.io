@@ -386,6 +386,9 @@ export function computeDocumentTotals(doc: BusinessDocumentData): DocumentTotals
 
 export function formatMoney(value: number, currency: string): string {
   const safe = Number.isFinite(value) ? value : 0;
+  if (/^[A-Z]{3}$/.test(currency)) {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: 'code' }).format(safe).replace(/[^\S\r\n]+/g, ' ');
+  }
   const sign = safe < 0 ? '-' : '';
   const abs = Math.abs(safe).toLocaleString('en-US', {
     minimumFractionDigits: 2,

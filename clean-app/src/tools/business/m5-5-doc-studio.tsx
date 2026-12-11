@@ -15,6 +15,10 @@ import { M55A4Preview } from './m5-5-doc-preview';
 
 const ACCENT_SWATCHES = ['#ffd84d', '#6ee7b7', '#7fd8ff', '#b8f34a', '#c4b5fd', '#ffa94d', '#ff6b5e'] as const;
 
+const INVOICE_CURRENCIES = typeof Intl.supportedValuesOf === 'function'
+  ? Intl.supportedValuesOf('currency')
+  : ['AUD', 'CAD', 'EUR', 'GBP', 'INR', 'JPY', 'SGD', 'USD'];
+
 export function M55DocStudio({
   docType,
   seededJson,
@@ -176,6 +180,15 @@ export function M55DocStudio({
               />
             ))}
           </div>
+          {docType === 'invoice-generator' && (
+            <label className="flex items-center gap-2 text-xs">
+              Brand colour
+              <input type="color" value={doc.accentHex} onChange={event => {
+                const accentHex = event.target.value;
+                setDoc(prev => ({ ...prev, accentHex }));
+              }} />
+            </label>
+          )}
           {!isPacking && (
             <select
               aria-label="Document currency"
@@ -187,6 +200,9 @@ export function M55DocStudio({
                 <option key={c.symbol} value={c.symbol}>
                   {c.label}
                 </option>
+              ))}
+              {docType === 'invoice-generator' && INVOICE_CURRENCIES.map(code => (
+                <option key={code} value={code}>{code}</option>
               ))}
             </select>
           )}

@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import enDict from './locales/en.json';
+import spreadsheetPdf from './spreadsheet-pdf.json';
 import type { LocaleCode } from '../types/tool';
 import { setSavedLocale, usePreferences } from '../state/preferences';
 import { isRtlLocaleCode, isValidLocale } from '../utils/router';
@@ -138,6 +139,7 @@ export function getToolMeta(
   slug: string,
   locale: LocaleCode = getLocale()
 ): { name: string; shortDesc: string } {
+  if (slug === 'xlsx-to-pdf') return spreadsheetPdf[locale] ?? spreadsheetPdf.en;
   const activeDict = loadedLocales.get(locale) as LocaleDict | undefined;
   const localizedEntry = locale === 'en' ? undefined : activeDict?.tools?.[slug];
   const fallbackEntry = mergedEnglishTools[slug];

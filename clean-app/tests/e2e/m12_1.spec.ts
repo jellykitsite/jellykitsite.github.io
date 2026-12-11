@@ -15,13 +15,13 @@ const LOCALIZED_ROUTES = [
   { path: '/ur/', lang: 'ur', dir: 'rtl' }
 ] as const;
 
-test('M12.1 offline full crawl of all 567 routes, localized/RTL routes, and brand identity', async ({
+test('M12.1 offline full crawl of all 568 routes, localized/RTL routes, and brand identity', async ({
   page,
   context
 }) => {
   test.setTimeout(300_000);
 
-  expect(ROUTES).toHaveLength(567);
+  expect(ROUTES).toHaveLength(568);
 
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
@@ -55,7 +55,7 @@ test('M12.1 offline full crawl of all 567 routes, localized/RTL routes, and bran
     }
   });
 
-  // 2. Switch offline and crawl ALL 567 English routes
+  // 2. Switch offline and crawl ALL 568 English routes
   await context.setOffline(true);
 
   for (const route of ROUTES) {

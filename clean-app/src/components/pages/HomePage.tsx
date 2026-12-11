@@ -66,7 +66,6 @@ export function HomePage({
             {t('home.subcopySuffix')}
           </p>
 
-          {(typeof __BUILD_TARGET__ === 'undefined' || __BUILD_TARGET__ !== 'ext') && (
             <p className="max-w-xl text-sm text-[var(--ink-muted)]">
               An independent browser toolbox inspired by{' '}
               <a href="https://jellykit.site/" className="underline underline-offset-2">
@@ -74,7 +73,6 @@ export function HomePage({
               </a>
               . ToolBox is unaffiliated with jellykit.site.
             </p>
-          )}
 
           {/* Primary CTAs */}
           <div className="flex flex-wrap items-center gap-3">

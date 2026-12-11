@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "product": "Jellykit Site",
-  "totalRoutes": 567,
+  "totalRoutes": 568,
   "totalNonToolRoutes": 19,
-  "totalTools": 548,
+  "totalTools": 549,
   "milestones": {
     "M1.1": {
       "title": "Clean-Room Workspace, Build Targets & Progress Harness",
@@ -803,6 +803,14 @@
       "slugs": [],
       "status": "done",
       "verifiedAt": "2026-12-07T18:10:44.817Z"
+    },
+    "M9.5": {
+      "title": "Spreadsheet to PDF",
+      "category": "pdf",
+      "slugs": [
+        "xlsx-to-pdf"
+      ],
+      "status": "done"
     }
   },
   "tools": {
@@ -3544,6 +3552,11 @@
     "webcam-recorder": {
       "category": "media",
       "milestone": "M10.2",
+      "status": "done"
+    },
+    "xlsx-to-pdf": {
+      "category": "pdf",
+      "milestone": "M9.5",
       "status": "done"
     }
   }

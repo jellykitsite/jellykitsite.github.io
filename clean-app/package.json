@@ -24,6 +24,7 @@
     "@pdfsmaller/pdf-encrypt-lite": "latest",
     "@siglum/engine": "latest",
     "dompurify": "latest",
+    "exceljs": "4.4.0",
     "exifr": "latest",
     "fast-xml-parser": "latest",
     "fflate": "latest",

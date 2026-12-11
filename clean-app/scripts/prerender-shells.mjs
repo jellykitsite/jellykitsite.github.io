@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
+const spreadsheetPdf = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/i18n/spreadsheet-pdf.json'), 'utf8'));
 const distDir = path.join(rootDir, 'dist-web');
 const SITE_ORIGIN = 'https://jellykitsite.github.io';
 
@@ -79,7 +80,7 @@ function getMetaForRoute(route, locale) {
   }
   if (route.startsWith('/tools/')) {
     const slug = route.slice('/tools/'.length, -1);
-    const toolEntry = dict?.tools?.[slug] || dicts.en?.tools?.[slug];
+    const toolEntry = slug === 'xlsx-to-pdf' ? spreadsheetPdf[locale] : dict?.tools?.[slug] || dicts.en?.tools?.[slug];
     const name = toolEntry?.name || titleCaseSlug(slug);
     return {
       title: `${name} — ToolBox`,
